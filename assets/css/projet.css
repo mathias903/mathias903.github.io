@@ -192,7 +192,6 @@ footer{ padding:32px 0 40px; border-top:1px solid var(--line); margin-top:72px; 
 .logo-hover{ position:absolute; left:0; top:50%; height:22px; aspect-ratio:472/125; transform:translateY(-50%); pointer-events:none; opacity:0; filter:drop-shadow(0 0 4px rgba(110,150,255,.8)) drop-shadow(0 0 12px rgba(80,120,245,.55)); animation:logoBlink 2.4s ease-in-out infinite; }
 .logo-hover > b{ display:block; width:100%; height:100%; background:linear-gradient(90deg,#6a7ff3 0%,#79a6f7 50%,#86d4f0 100%); -webkit-mask:url(../images/brand/t1as-logo.png) center/contain no-repeat; mask:url(../images/brand/t1as-logo.png) center/contain no-repeat; }
 @keyframes logoBlink{ 0%,100%{ opacity:0; } 50%{ opacity:1; } }
-.brand img:hover + .logo-hover{ opacity:1; animation:none; }
 .splash-on .brand .logo-hover{ display:none; }
 .splash-on .brand img:not(.arrived){ opacity:0; }
 html.splash-on:not(.splash-ready)::after{ content:""; position:fixed; inset:0; z-index:9998; background:#05070d; }
