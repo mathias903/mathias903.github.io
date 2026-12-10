@@ -483,9 +483,45 @@
   .cv-modal-body img{ display:block; width:100%; height:auto; border-radius:3px; background:#fff; box-shadow:0 18px 40px rgba(0,0,0,.35); }
   body.cv-lock{ overflow:hidden; }
   @media (max-width:560px){ .cv-modal-head{ padding:12px; } .cv-modal-body{ padding:10px; } .cv-modal-head .lbl{ display:none; } }
+
+  /* ===== Splash logo T1as ===== */
+  .brand .logo{ filter:drop-shadow(0 0 3px rgba(56,189,248,.8)) drop-shadow(0 0 10px rgba(59,130,246,.55)); animation:logoGlow 3.5s ease-in-out infinite; }
+  @keyframes logoGlow{ 0%,100%{ filter:drop-shadow(0 0 3px rgba(56,189,248,.8)) drop-shadow(0 0 10px rgba(59,130,246,.55)); } 50%{ filter:drop-shadow(0 0 5px rgba(56,189,248,1)) drop-shadow(0 0 16px rgba(59,130,246,.75)); } }
+  .splash{ display:none; }
+  .splash-on .splash{ display:flex; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; cursor:pointer; }
+  .splash::before{ content:""; position:absolute; inset:0; background:radial-gradient(60% 50% at 25% 20%, rgba(37,99,235,.22), transparent 70%), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/48px 48px, linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/48px 48px, #05070d; transition:opacity .9s ease; }
+  .splash.go::before{ opacity:0; }
+  .splash-logo{ position:relative; animation:splashIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .splash-logo img{ display:block; width:clamp(220px, 46vw, 560px); height:auto; transform-origin:center; filter:drop-shadow(0 0 10px rgba(56,189,248,.9)) drop-shadow(0 0 40px rgba(59,130,246,.7)); }
+  .splash.go .splash-logo img{ transition:transform .9s cubic-bezier(.7,0,.2,1), filter .9s ease; filter:drop-shadow(0 0 3px rgba(56,189,248,.8)) drop-shadow(0 0 10px rgba(59,130,246,.55)); }
+  .splash.out{ opacity:0; pointer-events:none; }
+  @keyframes splashIn{ 0%{ opacity:0; transform:scale(.86); filter:blur(8px) brightness(2); } 60%{ opacity:1; filter:blur(0) brightness(1.4); } 100%{ opacity:1; transform:none; filter:none; } }
+  .splash-on header .brand .logo:not(.arrived){ opacity:0; }
 </style>
+<script>(function(){try{if(sessionStorage.getItem('t1asIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}document.documentElement.classList.add('splash-on');})();</script>
 </head>
 <body>
+<div class="splash" id="t1splash" aria-hidden="true"><div class="splash-logo"><img src="../assets/images/brand/t1as-logo.png" alt=""></div></div>
+<script>(function(){
+  var d=document.documentElement; if(!d.classList.contains('splash-on')) return;
+  var ov=document.getElementById("t1splash"), big=ov.querySelector('img'), done=false, t;
+  try{sessionStorage.setItem('t1asIntro','1');}catch(e){}
+  d.style.overflow='hidden';
+  function fly(){
+    if(done) return; done=true; clearTimeout(t);
+    var target=document.querySelector('header .brand .logo');
+    if(!target){ end(); return; }
+    var a=big.getBoundingClientRect(), b=target.getBoundingClientRect(), s=b.height/a.height;
+    var dx=(b.left+b.width/2)-(a.left+a.width/2), dy=(b.top+b.height/2)-(a.top+a.height/2);
+    ov.classList.add('go');
+    big.style.transform='translate('+dx+'px,'+dy+'px) scale('+s+')';
+    setTimeout(function(){ target.classList.add('arrived'); ov.classList.add('out'); d.style.overflow=''; setTimeout(end,50); },900);
+  }
+  function end(){ ov.remove(); d.classList.remove('splash-on'); d.style.overflow=''; }
+  ov.addEventListener('click',function(){ setTimeout(fly,0); });
+  window.addEventListener('load',function(){ t=setTimeout(fly,1500); });
+  setTimeout(fly,4000);
+})();</script>
 <div aria-hidden="true" class="bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="grid-bg"></div><div class="bg-fade"></div></div>
 <div id="progress"></div>
 <header>
