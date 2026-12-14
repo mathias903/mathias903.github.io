@@ -1,8 +1,7 @@
-/* Logo T1as : intro animée (une fois par onglet) + clignotement dégradé */
+/* Logo T1as : clignotement dégradé (l'intro est seulement sur l'accueil) */
 (function(){
+  // L'intro ne se joue que sur l'accueil (index.html), jamais sur les pages projet
   var d=document.documentElement, on=false;
-  try{ on=!sessionStorage.getItem('t1asIntro') && !matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  if(on){ d.classList.add('splash-on'); try{ sessionStorage.setItem('t1asIntro','1'); }catch(e){} }
 
   document.addEventListener('DOMContentLoaded',function(){
     var logos=document.querySelectorAll('.brand img');
